@@ -40,3 +40,26 @@ WHERE o.order_status = 'delivered'
 GROUP BY category
 ORDER BY item_sales_value DESC
 LIMIT 10;
+
+-- 4. Average order value (delivered orders): item sales value / distinct orders
+-- Observed: 96478 orders, 13221498.11 item sales value, 137.04 average, 22.79 average freight.
+SELECT COUNT(DISTINCT o.order_id) AS orders,
+       ROUND(SUM(i.price), 2) AS item_sales_value,
+       ROUND(SUM(i.price) / COUNT(DISTINCT o.order_id), 2) AS avg_order_value,
+       ROUND(SUM(i.freight_value) / COUNT(DISTINCT o.order_id), 2) AS avg_freight_per_order
+FROM orders o
+INNER JOIN order_items i ON o.order_id = i.order_id
+WHERE o.order_status = 'delivered';
+
+-- 5. Repeat-customer rate (all observed orders, 2016-2018 window only; not a prediction)
+-- customer_id is new for every order, so people are identified by customer_unique_id.
+-- Observed: 96096 customers, 2997 repeat customers, 3.12 percent.
+SELECT COUNT(*) AS customers,
+       SUM(order_count > 1) AS repeat_customers,
+       ROUND(100 * SUM(order_count > 1) / COUNT(*), 2) AS repeat_rate_pct
+FROM (
+  SELECT c.customer_unique_id, COUNT(DISTINCT o.order_id) AS order_count
+  FROM orders o
+  INNER JOIN customers c ON o.customer_id = c.customer_id
+  GROUP BY c.customer_unique_id
+) per_customer;

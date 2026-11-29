@@ -55,12 +55,15 @@ Verification labels: "SQL + Pandas" = calculated in both and the results matched
 
 ## 8. Average order value
 - Definition: item sales value divided by distinct orders in the same population.
-- Not yet calculated.
+- Delivered orders: 96,478. Average order value 137.04. Average freight per order 22.79. SQL only.
+- This is a mean. A few expensive orders pull it up. The median has not been calculated.
 
 ## 9. Repeat-customer rate
 - Definition: distinct customer_unique_id with more than one order, divided by all distinct customer_unique_id.
 - customer_id is new for every order, so it cannot identify a person. customer_unique_id can.
-- Not yet calculated. It describes only the observed window and does not predict future behaviour.
+- 96,096 customers, 2,997 with more than one order: 3.12%. SQL only.
+- Counted over all observed orders, whatever their status.
+- It describes only the observed window and does not predict future behaviour.
 
 ## Known data issues
 - 8 delivered orders have no delivery date. 6 non-delivered orders have one.
