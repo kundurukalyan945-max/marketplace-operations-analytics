@@ -71,3 +71,7 @@ Verification labels: "SQL + Pandas" = calculated in both and the results matched
 - 383 item rows have freight of 0. The reason is unknown.
 - 610 products have no category. 2 categories (pc_gamer and portateis_cozinha_e_preparadores_de_alimentos) have no English translation. 1,559 delivered item rows have no English category name.
 - Review comment text is not loaded into the database.
+
+## State-level late rate
+
+State-level late rate uses only states with at least 1,000 eligible orders (12 of 27 states, 90,171 of 96,470 orders, 93.5%). Do not sum this table to get overall totals. The overall late rate of 6.77% comes from the full delivery analysis, not from the state table.
