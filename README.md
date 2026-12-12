@@ -42,23 +42,25 @@ Late orders get a low rating nearly seven times as often as on-time orders.
 
 ## Findings
 
-**Late delivery is uncommon overall.** 6.77% of 96,470 eligible orders arrived after the estimated date. The rate is uneven over time, and the trend chart shows only months with at least 100 eligible orders.
+**Late delivery is uncommon overall.** 6.77% of 96,470 eligible orders arrived after the estimated date. The monthly trend chart shows only months with at least 100 eligible orders.
 
 **Late rates differ a lot by state.** Among the 12 states with at least 1,000 eligible orders, Ceará (CE) has the highest rate at 13.76%, followed by Bahia (BA) at 12.16%, Rio de Janeiro (RJ) at 12.11% and Espírito Santo (ES) at 10.73%. Paraná (PR) has the lowest at 4.04%.
 
-**Late orders go with low ratings.** 62.40% of reviewed late orders score 1 or 2 stars, against 9.27% of reviewed on-time orders. The data shows an association. It does not prove that lateness alone caused the low scores.
+**Late orders go with low ratings.** 62.40% of 6,381 reviewed late orders score 1 or 2 stars, against 9.27% of 89,443 reviewed on-time orders. This is an association, not proof of cause. Late orders may also differ in product, seller, region or order size, and the 646 eligible orders with no review may differ from reviewed ones.
 
-**Sales spread across many categories.** The top 10 of 74 categories hold about 62% of item sales value. Health and beauty leads at 1,233,131.72, then watches and gifts at 1,166,176.98, bed, bath and table at 1,023,434.76, and sports and leisure at 954,852.55.
+**Sales spread across many categories, and order count is a weak guide to value.** Health and beauty leads with 9.33% of delivered item sales value (1,233,131.72), then watches and gifts at 8.82% and bed, bath and table at 7.74%. The top 10 of 74 categories hold 62.43%. Bed, bath and table has the most orders (9,272) but ranks third by value, while watches and gifts ranks second with 5,495 orders.
+
+**The busiest month had a high late rate, but volume alone does not explain lateness.** Monthly orders grew through 2017 and stayed between about 6,100 and 7,300 from January to August 2018. The peak was November 2017 with 7,544 orders and a 12.40% late rate. March 2018 had a higher late rate (18.96%) with 7,211 orders, which is not a peak. Possible causes include a one-off event, a carrier or seller issue, or a change in how delivery estimates were set.
 
 **Few customers order twice.** Only 3.12% of customers placed more than one order in the 2016 to 2018 window.
 
-The full write-up, with recommendations, is in `reports/findings.md`.
+The full write-up is in `reports/findings.md`.
 
 ## What I would do next
 
-- Review carrier and seller performance in the four highest-rate states (CE, BA, RJ, ES), since they sit well above the 6.77% overall rate.
-- Track the late rate as a leading indicator for low ratings, because the two move together.
-- Add seller and freight data to test whether distance or seller explains the state gaps.
+- Compare ratings of late and on-time orders within the same product category or state, to see whether the gap holds.
+- Add average item price per category, and check whether any high-value category is also a high-late or low-rating category.
+- Compare estimated delivery windows across months, since a tighter estimate would raise the late rate with no change in real delivery speed.
 
 ## Data
 
@@ -124,11 +126,13 @@ The notebooks connect to host 127.0.0.1, port 3307, user root with no password, 
 ## Limitations
 
 - The state chart covers 12 of 27 states, the ones with at least 1,000 eligible orders. They hold 90,171 of the 96,470 eligible orders.
-- September and October 2018 hold only 16 and 4 orders, so the last months of the dataset are partial. Early 2016 is thin too.
-- Only reviewed orders appear in the rating analysis, and each order keeps its latest review.
-- The repeat-customer rate covers 2016 to 2018 only and does not predict future behavior.
-- Average order value uses 96,478 delivered orders with items. Eligible orders use 96,470, so the two bases differ slightly.
-- Prices are shown as recorded in the dataset, which comes from a Brazilian marketplace.
+- September and October 2018 hold only 16 and 4 orders, and early 2016 is thin too. The trend chart leaves out months with fewer than 100 eligible orders.
+- The rating analysis uses reviewed orders only, with each order's latest review. 646 eligible orders have no review.
+- Item sales value is the sum of item prices, not profit, because the data has no cost information. It counts delivered orders only, which hold 97.28% of all item value.
+- 1,559 delivered item rows have no English category name and appear under the Portuguese name or as unknown.
+- The repeat-customer rate covers about two years and says nothing about future behavior.
+- The data is historical and Brazilian. Read the results as a description of that period, not a prediction for any current marketplace.
+- Average order value uses 96,478 delivered orders with items, while eligible orders number 96,470, so the two bases differ slightly.
 
 ## Tools
 
