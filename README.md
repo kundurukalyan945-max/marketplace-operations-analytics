@@ -42,11 +42,11 @@ Late orders get a low rating nearly seven times as often as on-time orders.
 
 ## Findings
 
-**Late delivery is uncommon overall.** 6.77% of 96,470 eligible orders arrived after the estimated date. The monthly trend chart shows only months with at least 100 eligible orders.
+**Late delivery is uncommon overall but spiked in three months.** 6,534 of 96,470 eligible orders (6.77%) arrived after the estimated date. The typical order arrived about 12 days before its estimate (mean -11.88 days, median -12.0 days). Most months with at least 1,000 eligible orders sat between 2.8% and 7.5%. Three months were much higher: November 2017 at 12.40%, February 2018 at 14.13% and March 2018 at 18.96%. June 2018 was the lowest large month at 1.16%. The data does not say why. A carrier problem, a seller problem, a change in region mix or an unusually optimistic estimate could explain it.
 
-**Late rates differ a lot by state.** Among the 12 states with at least 1,000 eligible orders, Ceará (CE) has the highest rate at 13.76%, followed by Bahia (BA) at 12.16%, Rio de Janeiro (RJ) at 12.11% and Espírito Santo (ES) at 10.73%. Paraná (PR) has the lowest at 4.04%.
+**Late rates differ a lot by state.** Among the 12 states with at least 1,000 eligible orders, Ceará (CE) has the highest rate at 13.76%, followed by Bahia (BA) at 12.16%, Rio de Janeiro (RJ) at 12.11% and Espírito Santo (ES) at 10.73%. Paraná (PR) has the lowest at 4.04%. São Paulo (SP) is among the lowest at 4.49% but has the most late orders in absolute terms (1,820). RJ combines high volume with a high rate: 1,495 late orders at 12.11%.
 
-**Late orders go with low ratings.** 62.40% of 6,381 reviewed late orders score 1 or 2 stars, against 9.27% of 89,443 reviewed on-time orders. This is an association, not proof of cause. Late orders may also differ in product, seller, region or order size, and the 646 eligible orders with no review may differ from reviewed ones.
+**Late orders go with low ratings.** 62.40% of 6,381 reviewed late orders score 1 or 2 stars, against 9.27% of 89,443 reviewed on-time orders. The average score is 2.27 for late orders and 4.29 for on-time orders. This is an association, not proof of cause. Late orders may also differ in product, seller, region or order size, and the 646 eligible orders with no review may differ from reviewed ones.
 
 **Sales spread across many categories, and order count is a weak guide to value.** Health and beauty leads with 9.33% of delivered item sales value (1,233,131.72), then watches and gifts at 8.82% and bed, bath and table at 7.74%. The top 10 of 74 categories hold 62.43%. Bed, bath and table has the most orders (9,272) but ranks third by value, while watches and gifts ranks second with 5,495 orders.
 
@@ -58,6 +58,8 @@ The full write-up is in `reports/findings.md`.
 
 ## What I would do next
 
+- For February and March 2018, break the late orders down by state and seller, and compare them with the June 2018 low.
+- Compare delivery times for RJ, BA and CE against SP, and check whether late orders cluster around particular sellers.
 - Compare ratings of late and on-time orders within the same product category or state, to see whether the gap holds.
 - Add average item price per category, and check whether any high-value category is also a high-late or low-rating category.
 - Compare estimated delivery windows across months, since a tighter estimate would raise the late rate with no change in real delivery speed.
@@ -125,13 +127,13 @@ The notebooks connect to host 127.0.0.1, port 3307, user root with no password, 
 
 ## Limitations
 
-- The state chart covers 12 of 27 states, the ones with at least 1,000 eligible orders. They hold 90,171 of the 96,470 eligible orders.
+- The state chart covers 12 of 27 states, the ones with at least 1,000 eligible orders. They hold 90,171 of the 96,470 eligible orders. The other 15 states hold 6,299 eligible orders and 700 late ones, about 11.11%, which is above the overall rate. I derived this by subtraction, not with a separate query.
 - September and October 2018 hold only 16 and 4 orders, and early 2016 is thin too. The trend chart leaves out months with fewer than 100 eligible orders.
 - The rating analysis uses reviewed orders only, with each order's latest review. 646 eligible orders have no review.
 - Item sales value is the sum of item prices, not profit, because the data has no cost information. It counts delivered orders only, which hold 97.28% of all item value.
 - 1,559 delivered item rows have no English category name and appear under the Portuguese name or as unknown.
 - The repeat-customer rate covers about two years and says nothing about future behavior.
-- The data is historical and Brazilian. Read the results as a description of that period, not a prediction for any current marketplace.
+- The data is historical Brazilian marketplace data. Read the results as a description of that period, not a prediction for any current marketplace or for Indian e-commerce.
 - Average order value uses 96,478 delivered orders with items, while eligible orders number 96,470, so the two bases differ slightly.
 
 ## Tools
