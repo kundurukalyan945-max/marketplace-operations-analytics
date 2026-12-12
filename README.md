@@ -93,6 +93,20 @@ The Tableau Public workbook has three pages:
 - **Delivery Performance:** the monthly late-rate trend and the late rate for the 12 largest states.
 - **Customer Experience:** low-rating share for late and on-time orders.
 
+## Dashboard preview
+
+Executive Overview: late rate, on-time rate, item sales, orders per month and top categories.
+
+![Executive Overview page of the Tableau dashboard](docs/images/executive-overview.png)
+
+Delivery Performance: monthly late rate and late rate by state.
+
+![Delivery Performance page of the Tableau dashboard](docs/images/delivery-performance.png)
+
+Customer Experience: share of low ratings for late and on-time orders.
+
+![Customer Experience page of the Tableau dashboard](docs/images/customer-experience.png)
+
 ## Repository layout
 
 ```
